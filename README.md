@@ -1,70 +1,150 @@
-# Python Learning Lab
 
-A collection of beginner-friendly Python exercises and data-preparation examples. The repository is organized into Python fundamentals and data preprocessing and cleaning; it is a learning workspace, not a packaged application.
+# Python Learning Lab 🐍
 
-## What's inside
+A hands-on Python learning repository covering programming fundamentals, data structures, functions, data preprocessing, data cleaning, and exploratory data analysis.
 
-### `Basic-fundamental/`
+This repository documents my practical Python learning journey through coding exercises, scripts, and data-focused examples.
 
-Standalone scripts covering variables and input, arithmetic, conditionals, loops, functions, lambda expressions, lists, tuples, sets, dictionaries, strings, and file handling. It also includes small exercises such as a shopping cart, palindrome check, and password check, plus text files used by examples.
+## 🎯 Learning Objectives
 
-### `DataPreprocessingAndCleaning/`
+- Strengthen Python programming fundamentals.
+- Understand data structures and functions.
+- Practice writing reusable and readable Python code.
+- Learn data loading, preprocessing, and cleaning.
+- Explore datasets using Python and Pandas.
+- Improve problem-solving through hands-on exercises.
 
-Python scripts and Jupyter notebooks demonstrating dataset inspection and cleaning, including missing values, duplicates, column names, data types, and loading CSV, TSV, JSON, and SQLite data. The folder includes sample datasets and a smartwatch health dataset.
+## 📂 Repository Structure
 
-The `data-gathering/` subfolder contains another set of CSV, JSON, SQLite, and TMDB API loading examples with its own copies of the sample data files.
-
-## Requirements
-
-- Python 3
-- `pandas` for the data processing and loading scripts
-- `requests` for the TMDB API example
-- Jupyter Notebook or JupyterLab to run the `.ipynb` notebooks
-
-The fundamental exercises mainly use Python's standard library. There is no dependency manifest in this repository, so install the packages needed for the examples you plan to run:
-
-```bash
-python3 -m pip install pandas requests
+```text
+python-learning-lab/
+│
+├── Basic-fundamental/
+│   ├── Python fundamentals
+│   ├── Data structures
+│   ├── Functions and lambda
+│   ├── Loops and conditions
+│   └── File handling exercises
+│
+├── DataPreprocessingAndCleaning/
+│   ├── Data loading examples
+│   ├── CSV, JSON and SQL examples
+│   ├── Data cleaning exercises
+│   ├── Sample datasets
+│   └── data-gathering/
+│
+├── ExploratoryDataAnalysis/
+│
+└── README.md
 ```
 
-## Running examples
+## 🧠 Topics Covered
 
-Run the fundamental scripts from their directory:
+### 1. Python Fundamentals
+- Variables and data types
+- Operators and expressions
+- Conditional statements
+- Loops
+- Functions
+- Lambda expressions
+- Lists, tuples, sets and dictionaries
+- Strings and file handling
+
+### 2. Data Structures and Problem Solving
+- List and dictionary operations
+- Data filtering and transformation
+- Sorting and searching
+- Practical programming exercises
+
+### 3. Data Preprocessing and Cleaning
+- Loading CSV and JSON files
+- Working with SQLite databases
+- Handling missing values
+- Removing duplicate records
+- Understanding data types
+- Cleaning column names
+- Data inspection using Pandas
+
+### 4. Exploratory Data Analysis
+A dedicated area for exploring datasets and learning analytical techniques.
+
+## 🛠️ Technology Stack
+
+- Python 3
+- Pandas
+- Requests
+- SQLite
+- Jupyter Notebook
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Python 3
+- pip
+- Git
+- Jupyter Notebook (for notebook examples)
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/tyagibijnor/python-learning-lab.git
+
+cd python-learning-lab
+```
+
+### Install Dependencies
+
+```bash
+python -m pip install pandas requests
+```
+
+### Run a Python Example
 
 ```bash
 cd Basic-fundamental
-python3 data_structure.py
+python data_structure.py
 ```
 
-Run data-processing scripts from `DataPreprocessingAndCleaning`, so their relative `data/` paths resolve:
+For data processing examples:
 
 ```bash
 cd DataPreprocessingAndCleaning
-python3 load-data-from-csv.py
-python3 load-data-from-json.py
-python3 load-data-from-sql.py
+python load-data-from-csv.py
 ```
 
-The examples in `data-gathering/` use that directory's own `data/` folder; run them from there:
+Run scripts from their relevant directories because some examples use relative data-file paths.
 
-```bash
-cd DataPreprocessingAndCleaning/data-gathering
-python3 load-data-from-csv.py
-```
+## 📚 My Learning Approach
 
-The SQLite examples recreate the `employees` table in the bundled `data/sample.db` file. Use a copy if you need to preserve its existing contents.
+I follow a practical, hands-on approach:
 
-## TMDB API example
+1. Understand a Python concept.
+2. Write a working example.
+3. Solve a programming exercise.
+4. Refactor the solution for readability.
+5. Publish useful learning examples on GitHub.
 
-The TMDB scripts require a TMDB API key in the `TMDB_API_KEY` environment variable. From `DataPreprocessingAndCleaning`, set the variable and run:
+## 🚀 Future Learning Goals
 
-```bash
-export TMDB_API_KEY="your-tmdb-api-key"
-python3 load-data-from-tmdb-api.py
-```
+- Object-Oriented Programming
+- Advanced Python
+- Exception Handling and File Processing
+- Python and SQL Integration
+- REST APIs and FastAPI
+- Data Analytics
+- Generative AI and LLM Applications
 
-For examples in `data-gathering/`, run the corresponding script from that directory instead. The scripts fetch popular movie data from TMDB; the CSV export line is currently commented out.
+## 👨‍💻 Author
+
+**Navneet Tyagi**
+
+Software Engineering | Product Development | Python | Exploring Generative AI
+
+- GitHub: https://github.com/tyagibijnor
+- LinkedIn: https://www.linkedin.com/in/navneet-tyagi-9597155a/
 
 ---
 
-Auther: Navneet Tyagi (Software Engineer)
+⭐ This repository is continuously evolving as I learn and build with Python.
+
