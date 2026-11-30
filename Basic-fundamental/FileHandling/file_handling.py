@@ -1,4 +1,8 @@
+from pathlib import Path
+
+
 FILE_PATH="sample.txt"
+
 fh = open(FILE_PATH,"rt")
 content=fh.read()
 fh.close()
@@ -18,4 +22,19 @@ fhn = open(FILE_PATH,"rt")
 new_cont=fhn.read()
 fhn.close()
 print(new_cont)
+
+filename = Path("/media/tyagi/Code-Lab/Python-Lab/python-learning-lab/Basic-fundamental/FileHandling/newtest.txt")
+
+if filename.exists():
+    print("File exist , Cannot creat")
+else:
+    print("File creating")
+    fh=open(filename,"xt")
+    fh.write("Hello this is new file")
+    fh.close()
+    with open(filename,"rt") as myfile:
+        cont=myfile.read()
+        myfile.close()
+        print(cont)
+
 
