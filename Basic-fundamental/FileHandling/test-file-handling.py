@@ -1,11 +1,9 @@
 ## testing with try exception
 
-filepath = "test.txt"
+filepath = "testing.txt"
 
-with open(filepath, 'rt') as file:
-    try:
+try:
+    with open(filepath, 'rt') as file:
         content = file.read()
-        print("File content:")
-        print(content)
-    except Exception as e:
-        print(f"An error occurred while reading the file: {e}")
+except Exception as e:
+    print(f"An error occurred while reading the file: {e}")
