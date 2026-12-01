@@ -46,3 +46,6 @@ outputs/
 *.sqlite3
 *.db
 
+# Ignore ZIP archives
+*.zip
+

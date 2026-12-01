@@ -1,4 +1,4 @@
-## Assignment for Files, Exceptions and Errors in Python
+## Task 1
 from pathlib import Path
 
 filepath = Path(__file__).with_name("sample.txt")
@@ -36,5 +36,3 @@ else:
         count += 1
 finally:
     print("Execution completed for with statement.")
-
-## Task 2: Write and Append Data to a File
