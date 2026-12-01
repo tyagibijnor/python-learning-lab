@@ -1,5 +1,8 @@
 from pathlib import Path
 
+from config import DATA_ROOT
+
+file_path = DATA_ROOT / "example.csv"
 
 FILE_PATH="sample.txt"
 
@@ -36,5 +39,6 @@ else:
         cont=myfile.read()
         myfile.close()
         print(cont)
+    
 
 

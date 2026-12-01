@@ -1,91 +1,93 @@
+# Python Learning Lab
 
-# Python Learning Lab 🐍
+A practical collection of Python programming exercises, data preprocessing workflows, data-cleaning experiments, and exploratory data analysis projects.
 
-A hands-on Python learning repository covering programming fundamentals, data structures, functions, data preprocessing, data cleaning, and exploratory data analysis.
+This repository brings together hands-on implementations and learning exercises covering Python fundamentals and data analysis.
 
-This repository documents my practical Python learning journey through coding exercises, scripts, and data-focused examples.
+## Repository Overview
 
-## 🎯 Learning Objectives
+The repository is organized into four main areas:
 
-- Strengthen Python programming fundamentals.
-- Understand data structures and functions.
-- Practice writing reusable and readable Python code.
-- Learn data loading, preprocessing, and cleaning.
-- Explore datasets using Python and Pandas.
-- Improve problem-solving through hands-on exercises.
+| Area | Description |
+|---|---|
+| Python Fundamentals | Core Python concepts, control structures, data structures, functions and file handling |
+| Data Preprocessing & Cleaning | Data loading, collection, transformation and cleaning using Python |
+| Exploratory Data Analysis | Exploratory analysis and data investigation using Jupyter Notebook |
+| Small Projects | Archived Python learning projects and practical exercises |
 
-## 📂 Repository Structure
+## Topics Covered
+
+### 1. Python Fundamentals
+
+- Variables, data types and operators
+- User input and output
+- Conditional statements
+- Loops and control structures
+- Lists, dictionaries and data structures
+- Functions and lambda expressions
+- `map()` and functional programming concepts
+- File handling and basic file operations
+- Basic password-validation exercises
+
+### 2. Data Preprocessing and Cleaning
+
+Practical exercises covering:
+
+- Loading data from CSV files
+- Reading JSON data
+- Loading data from SQL databases
+- Gathering data from external APIs, including TMDB
+- Data cleaning and preprocessing
+- Handling datasets using Python and Jupyter Notebook
+- Automated data-cleaning experiments
+
+### 3. Exploratory Data Analysis (EDA)
+
+Hands-on exploratory analysis using Jupyter Notebook and datasets.
+
+The EDA section focuses on understanding datasets, exploring data distributions, identifying patterns and preparing data for further analysis.
+
+### 4. Small Projects
+
+A collection of archived Python projects and exercises covering basic concepts, control structures and functions.
+
+## Technology Stack
+
+- Python 3
+- Jupyter Notebook
+- Pandas
+- NumPy
+- SQL / MySQL (where applicable)
+- REST APIs
+- Git and GitHub
+
+## Repository Structure
 
 ```text
 python-learning-lab/
-│
 ├── Basic-fundamental/
-│   ├── Python fundamentals
-│   ├── Data structures
-│   ├── Functions and lambda
-│   ├── Loops and conditions
-│   └── File handling exercises
-│
 ├── DataPreprocessingAndCleaning/
-│   ├── Data loading examples
-│   ├── CSV, JSON and SQL examples
-│   ├── Data cleaning exercises
-│   ├── Sample datasets
-│   └── data-gathering/
-│
 ├── ExploratoryDataAnalysis/
-│
+├── small-projects/
+├── config.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
 └── README.md
 ```
 
-## 🧠 Topics Covered
+See individual directories for their respective exercises, notebooks and datasets.
 
-### 1. Python Fundamentals
-- Variables and data types
-- Operators and expressions
-- Conditional statements
-- Loops
-- Functions
-- Lambda expressions
-- Lists, tuples, sets and dictionaries
-- Strings and file handling
-
-### 2. Data Structures and Problem Solving
-- List and dictionary operations
-- Data filtering and transformation
-- Sorting and searching
-- Practical programming exercises
-
-### 3. Data Preprocessing and Cleaning
-- Loading CSV and JSON files
-- Working with SQLite databases
-- Handling missing values
-- Removing duplicate records
-- Understanding data types
-- Cleaning column names
-- Data inspection using Pandas
-
-### 4. Exploratory Data Analysis
-A dedicated area for exploring datasets and learning analytical techniques.
-
-## 🛠️ Technology Stack
-
-- Python 3
-- Pandas
-- Requests
-- SQLite
-- Jupyter Notebook
-
-## ⚙️ Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Python 3
+- Python 3.10 or later
 - pip
 - Git
-- Jupyter Notebook (for notebook examples)
+- Jupyter Notebook (for notebook exercises)
 
-### Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/tyagibijnor/python-learning-lab.git
@@ -93,58 +95,85 @@ git clone https://github.com/tyagibijnor/python-learning-lab.git
 cd python-learning-lab
 ```
 
-### Install Dependencies
+### 2. Create a virtual environment
 
 ```bash
-python -m pip install pandas requests
+python3 -m venv .venv
+
+source .venv/bin/activate
 ```
 
-### Run a Python Example
+### 3. Install dependencies
 
 ```bash
-cd Basic-fundamental
-python data_structure.py
+python -m pip install --upgrade pip
+
+pip install -r requirements.txt
 ```
 
-For data processing examples:
+### 4. Configure environment variables
+
+Create your local environment file:
 
 ```bash
-cd DataPreprocessingAndCleaning
-python load-data-from-csv.py
+cp .env.example .env
 ```
 
-Run scripts from their relevant directories because some examples use relative data-file paths.
+Update `.env` with your own local configuration and credentials.
 
-## 📚 My Learning Approach
+**Security:** Never commit `.env`, API keys, passwords, database credentials or private configuration files.
 
-I follow a practical, hands-on approach:
+### 5. Launch Jupyter Notebook
 
-1. Understand a Python concept.
-2. Write a working example.
-3. Solve a programming exercise.
-4. Refactor the solution for readability.
-5. Publish useful learning examples on GitHub.
+```bash
+python -m pip install notebook
 
-## 🚀 Future Learning Goals
+jupyter notebook
+```
 
-- Object-Oriented Programming
-- Advanced Python
-- Exception Handling and File Processing
-- Python and SQL Integration
-- REST APIs and FastAPI
-- Data Analytics
-- Generative AI and LLM Applications
+Open the notebooks under the relevant directories and execute cells in sequence.
 
-## 👨‍💻 Author
+## Configuration and Security
+
+This project supports environment-based configuration for machine-specific settings.
+
+- `.env` stores private local configuration.
+- `.env.example` documents required configuration variables without real credentials.
+- `.gitignore` prevents sensitive and generated files from being committed.
+- `config.py` centralizes configuration and project paths.
+
+Do not store actual credentials or machine-specific absolute paths directly in source code.
+
+## Learning Objectives
+
+This repository demonstrates practical experience with:
+
+1. Python programming fundamentals.
+2. Writing and executing reusable Python scripts.
+3. File handling and data operations.
+4. Working with structured datasets.
+5. Data collection from APIs and databases.
+6. Data preprocessing and cleaning.
+7. Exploratory data analysis.
+8. Jupyter Notebook-based experimentation.
+9. Git and GitHub version control.
+
+## Future Improvements
+
+- Improve code modularity and reusability.
+- Add unit tests for Python scripts.
+- Standardize project documentation.
+- Introduce automated data validation.
+- Add data visualization projects.
+- Expand into machine learning and Generative AI projects.
+
+## Author
 
 **Navneet Tyagi**
-
-Software Engineering | Product Development | Python | Exploring Generative AI
 
 - GitHub: https://github.com/tyagibijnor
 - LinkedIn: https://www.linkedin.com/in/navneet-tyagi-9597155a/
 
 ---
 
-⭐ This repository is continuously evolving as I learn and build with Python.
-
+This repository is continuously evolving as part of my practical Python, data engineering and AI learning journey.
