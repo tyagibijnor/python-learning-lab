@@ -49,3 +49,7 @@ outputs/
 # Ignore ZIP archives
 *.zip
 
+# Ignore a specific file
+test.py
+
+
