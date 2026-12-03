@@ -166,10 +166,112 @@ Searches entire string :	No	                    || Yes
 """
 
 ##findall
-mobiles = "Sam-1234567890, Tom-0987654321, John-9513574589"
+mobiles = "Sam-1234567890, Tom-0987654321, John-9513574589 , Kat-5485796"
 pat = r"\d{10}"
 print(re.search(pat, mobiles))
 ##<re.Match object; span=(4, 14), match='1234567890'>
 
 print(re.findall(pat, mobiles))
 ##['1234567890', '0987654321', '9513574589']
+## for all using +
+
+
+print(re.findall(pat, mobiles))
+##['1234567890', '0987654321', '9513574589']
+## for all using +
+pat = r"\d+"
+print(re.findall(pat, mobiles))
+##['1234567890', '0987654321', '9513574589', '5485796']
+
+
+dumpdata = "Sam-1231231 Tom-12341234, John-123451234 , Kat-1236549871, Dilip-123652145639854, Gopal-8598574854785965, Don-852852852852852852"
+pattern = r"\s"
+print(re.findall(pattern, dumpdata))
+##[' ', ' ', ' ', ' ', ' ', ' ', ' ']
+
+pattern = r"\S"
+print(re.findall(pattern, dumpdata))
+##['S', 'a', 'm', '-', '1', '2', '3', '1', '2', '3', '1', 'T', 'o', 'm', '-', '1', '2', '3', '4', '1', '2', '3', '4', ',', 'J', 'o', 'h', 'n', '-', '1', '2', '3', '4', '5', '1', '2', '3', '4', ',', 'K', 'a', 't', '-', '1', '2', '3', '6', '5', '4', '9', '8', '7', '1', ',', 'D', 'i', 'l',(' ',), (' ',), (' ',), (' ',), (' ',), (' ',), (' ',)]
+pattern = r"[a-z]\D\d"
+print(re.findall(pattern, dumpdata))
+##['m-1', 'm-1', 'n-1', 't-1', 'p-1', 'l-8', 'n-8']
+pattern = r"[a-z]+\D\d"
+print(re.findall(pattern, dumpdata))
+##['am-1', 'om-1', 'ohn-1', 'at-1', 'ilip-1', 'opal-8', 'on-8']
+pattern = r"[A-Z][a-z]+\D\d"
+print(re.findall(pattern, dumpdata))
+##['Sam-1', 'Tom-1', 'John-1', 'Kat-1', 'Dilip-1', 'Gopal-8', 'Don-8']
+pattern = r"[A-Z][a-z]+\D\d+"
+print(re.findall(pattern, dumpdata))
+##['Sam-1231231', 'Tom-12341234', 'John-123451234', 'Kat-1236549871', 'Dilip-123652145639854', 'Gopal-8598574854785965', 'Don-852852852852852852']
+##['Sam-1', 'Tom-1', 'John-1', 'Kat-1', 'Dilip-1', 'Gopal-8', 'Don-8']
+##['Sam-1', 'Tom-1', 'John-1', 'Kat-1', 'Dilip-1', 'Gopal-8', 'Don-8']
+pattern = r"[A-Z][a-z]+\D\d{7,}"
+print(re.findall(pattern, dumpdata))
+##['Sam-1231231', 'Tom-12341234', 'John-123451234', 'Kat-1236549871', 'Dilip-123652145639854', 'Gopal-8598574854785965', 'Don-852852852852852852']
+
+pattern = r"[A-Z][a-z]+\D\d{7,8}"
+print(re.findall(pattern, dumpdata))
+##['Sam-1231231', 'Tom-12341234', 'John-12345123', 'Kat-12365498', 'Dilip-12365214', 'Gopal-85985748', 'Don-85285285']
+
+pattern = r"[A-Z][a-z]+\D\d{7,}"
+print(re.findall(pattern, dumpdata))
+##['Sam-1231231', 'Tom-12341234', 'John-123451234', 'Kat-1236549871', 'Dilip-123652145639854', 'Gopal-8598574854785965', 'Don-852852852852852852']
+pattern = r"[A-Z][a-z]+\D\d{7,8}\b"
+print(re.findall(pattern, dumpdata))
+##['Sam-1231231', 'Tom-12341234']
+
+## finditer
+print(re.finditer(pattern, dumpdata))
+##<callable_iterator object at 0x712910d71a80>
+
+print(re.finditer(pattern, dumpdata))
+##<callable_iterator object at 0x71290de39e40>
+match_iter = re.finditer(pattern, dumpdata)
+for match in match_iter:
+    print(match)
+
+##<re.Match object; span=(0, 11), match='Sam-1231231'>
+##<re.Match object; span=(12, 24), match='Tom-12341234'>
+
+## sub()
+days = "Sunday Monday Tuesday Tuesday"
+pat = "Friday"
+rep = "Friday"
+pat = "Monday"
+
+print(days)
+##Sunday Monday Tuesday Tuesday
+print(re.sub(pat, rep, days))
+##Sunday Friday Tuesday Tuesday
+pat = "Friday"
+rep = "Monday"
+print(re.sub(pat, rep, days))
+##Sunday Monday Tuesday Tuesday
+print(re.sub("Tuesday", "Sunday", days, count=1))
+##Sunday Monday Sunday Tuesday
+
+
+## flag IGNORECASE
+message = (
+    "We are learning re. using re to understand more about in build function of re "
+)
+print(message)
+##We are learning re. using re to understand more about in build function of re
+print(re.sub("re", "Regular Expression", message))
+##We aRegular Expression learning Regular Expression. using Regular Expression to understand moRegular Expression about in build function of Regular Expression
+
+print(re.sub(r"\bre\b", "Regular Expression", message))
+##We are learning Regular Expression. using Regular Expression to understand more about in build function of Regular Expression
+
+## \b for boundries
+
+message = (
+    "We are learning re. using RE to understand more about in build function of re "
+)
+print(re.sub(r"\bre\b", "Regular Expression", message))
+##We are learning Regular Expression. using RE to understand more about in build function of Regular Expression
+
+## IGNORECASE
+print(re.sub(r"\bre\b", "Regular Expression", message, flags=re.IGNORECASE))
+##We are learning Regular Expression. using Regular Expression to understand more about in build function of Regular Expression
