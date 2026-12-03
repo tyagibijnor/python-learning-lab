@@ -275,3 +275,36 @@ print(re.sub(r"\bre\b", "Regular Expression", message))
 ## IGNORECASE
 print(re.sub(r"\bre\b", "Regular Expression", message, flags=re.IGNORECASE))
 ##We are learning Regular Expression. using Regular Expression to understand more about in build function of Regular Expression
+
+## compile() to optimize time
+
+phone = "+91-123121212 +98-52845845 +93-87475875"
+print(phone)
+##+91-123121212 +98-52845845 +93-87475875
+
+pat = r"[+-]"
+print(re.findall(pat, phone))
+##['+', '-', '+', '-', '+', '-']
+
+rep = ""
+print(re.sub(pat, rep, phone))
+##91123121212 9852845845 9387475875
+
+phone = re.sub(pat, rep, phone)
+print(phone)
+##91123121212 9852845845 9387475875
+
+pat = r"\d{10}"
+print(re.findall(pat, phone))
+##['9112312121', '9852845845', '9387475875']
+
+pat_compile = re.compile(pat)
+print(re.findall(pat_compile, phone))
+##['9112312121', '9852845845', '9387475875']
+
+print(pat_compile)
+##re.compile('\\d{10}')
+print(type(pat_compile))
+##<class 're.Pattern'>
+print(re.findall(pat_compile, phone))
+##['9112312121', '9852845845', '9387475875']
