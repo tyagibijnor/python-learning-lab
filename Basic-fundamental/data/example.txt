@@ -1,0 +1,3 @@
+Hello, this is a Python file-handling example.
+We are learning to read and write text files.
+This line was appended.
