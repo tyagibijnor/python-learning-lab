@@ -1,6 +1,6 @@
+
 from django.contrib import admin
 from django.urls import path, include
-from helloworld.views import hello_world
 
 from rest_framework.authtoken.views import obtain_auth_token
 
@@ -11,6 +11,4 @@ urlpatterns = [
     path('api/', include('helloworld.urls')),
     path('api-auth/', include('rest_framework.urls')),
     path('api/token/', obtain_auth_token),
-    path('hello', hello_world, name='hello-world'),
-
 ]

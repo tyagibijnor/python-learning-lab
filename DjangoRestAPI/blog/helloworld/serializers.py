@@ -1,13 +1,12 @@
+
 from rest_framework import serializers
 from .models import Post
-from django.contrib.auth.models import User
 
 
 class PostSerializer(serializers.ModelSerializer):
 
-    created_by = serializers.SlugRelatedField(
-        queryset=User.objects.all(),
-        slug_field='username'
+    created_by = serializers.ReadOnlyField(
+        source='created_by.username'
     )
 
     class Meta:
@@ -26,4 +25,5 @@ class PostSerializer(serializers.ModelSerializer):
             'id',
             'created_on',
             'updated_on',
+            'created_by',
         ]
