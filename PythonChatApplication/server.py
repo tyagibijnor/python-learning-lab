@@ -1,27 +1,70 @@
-
 import socket
+import threading
 
-HOST = "127.0.0.1"
-PORT = 5000
+class ChatServer:
 
-server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-server_socket.bind((HOST, PORT))
-server_socket.listen(1)
+    def __init__(self, host="127.0.0.1", port=5000):
+        self.host = host
+        self.port = port
+        self.server_socket = None
+        self.client_socket = None
+        self.running = False
+        self.on_message = None
 
-print("Server is waiting for a client...")
+    def start(self, on_message):
+        self.on_message = on_message
+        self.server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        self.server_socket.bind((self.host, self.port))
+        self.server_socket.listen(1)
+        self.running = True
 
-client_socket, client_address = server_socket.accept()
-print(f"Connected to client: {client_address}")
+        threading.Thread(target=self.accept_client, daemon=True).start()
+        print("Server started. Waiting for client...")
 
-# Receive message from client
-message = client_socket.recv(1024).decode()
-print(f"Client: {message}")
+    def accept_client(self):
+        try:
+            self.client_socket, address = self.server_socket.accept()
+            print(f"Client is connected: {address}")
+            self.receive_messages()
 
-# Send response to client
-response = "Hello Client, message received!"
-client_socket.sendall(response.encode())
+        except OSError:
+            pass
 
-print("Response sent successfully!")
+    def receive_messages(self):
+        buffer = b""
 
-client_socket.close()
-server_socket.close()
+        while self.running:
+            try:
+                data = self.client_socket.recv(1024)
+                if not data:
+                    break
+
+                buffer += data
+
+                while b"\n" in buffer:
+                    raw_message, buffer = buffer.split(b"\n", 1)
+                    message = raw_message.decode("utf-8")
+
+                    if self.on_message:
+                        self.on_message(message)
+
+            except OSError:
+                break
+
+        self.running = False
+        print("Client is disconnected.")
+
+    def send_message(self, message):
+        if self.client_socket and self.running:
+            self.client_socket.sendall(f"{message}\n".encode("utf-8"))
+
+    def stop(self):
+        self.running = False
+        if self.client_socket:
+            self.client_socket.close()
+        if self.server_socket:
+            self.server_socket.close()
+            
+            
+ 

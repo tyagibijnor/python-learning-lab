@@ -1,27 +1,63 @@
-
 import socket
+import threading
 
-HOST = "127.0.0.1"
-PORT = 5000
 
-# Create client socket
-client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+class ChatClient:
 
-# Connect to server
-client_socket.connect((HOST, PORT))
+    def __init__(self, host="127.0.0.1", port=5000):
+        self.host = host
+        self.port = port
+        self.client_socket = None
+        self.running = False
+        self.on_message = None
 
-print("Connected to server successfully!")
+    def connect(self, on_message):
+        self.on_message = on_message
+        self.client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.client_socket.connect((self.host, self.port))
+        self.running = True
+        threading.Thread(target=self.receive_messages, daemon=True).start()
+        print("Connected to server ok")
 
-# Send message to server
-message = "Hello Server, I am Client!"
-client_socket.sendall(message.encode())
+    def send_message(self, message):
+        if self.client_socket and self.running:
+            self.client_socket.sendall(f"{message}\n".encode("utf-8"))
 
-print("Message sent successfully!")
+    def receive_messages(self):
+        buffer = b""
 
-# Receive response from server
-response = client_socket.recv(1024).decode()
+        while self.running:
+            try:
+                data = self.client_socket.recv(1024)
 
-print(f"Server: {response}")
+                if not data:
+                    break
 
-# Close connection
-client_socket.close()
+                buffer += data
+
+                while b"\n" in buffer:
+                    raw_message, buffer = buffer.split(b"\n", 1)
+
+                    message = raw_message.decode("utf-8")
+
+                    if self.on_message:
+                        self.on_message(message)
+
+            except OSError:
+                break
+
+        self.running = False
+        print("Server has disconnected.")
+
+    def disconnect(self):
+        self.running = False
+        if self.client_socket:
+            try:
+                self.client_socket.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+
+            self.client_socket.close()
+            
+            
+ 
